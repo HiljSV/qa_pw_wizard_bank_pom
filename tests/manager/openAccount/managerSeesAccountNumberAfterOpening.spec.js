@@ -22,7 +22,9 @@ test('Assert opened account number appears in the customers list', async ({
   await openAccountPage.selectCurrency('Pound');
   const alertText = await openAccountPage.processAndGetAlertText();
 
-  expect(alertText).toMatch(/^Account created successfully with account Number :\d+$/);
+  expect(alertText).toMatch(
+    /^Account created successfully with account Number :\d+$/,
+  );
   const accountNumber = alertText.split(':').pop();
 
   await customersListPage.open();

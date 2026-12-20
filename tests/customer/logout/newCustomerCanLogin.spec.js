@@ -22,7 +22,11 @@ test('Assert customer created by manager can log in', async ({ page }) => {
   const fullName = `${firstName} ${lastName}`;
 
   await addCustomerPage.open();
-  await addCustomerPage.addCustomer(firstName, lastName, faker.location.zipCode());
+  await addCustomerPage.addCustomer(
+    firstName,
+    lastName,
+    faker.location.zipCode(),
+  );
   await addCustomerPage.clickOpenAccountButton();
   await openAccountPage.selectCustomer(fullName);
   await openAccountPage.selectCurrency('Rupee');

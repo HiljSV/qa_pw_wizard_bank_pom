@@ -38,6 +38,8 @@ test('Assert manager can search customer by Last Name', async ({ page }) => {
 
   await customersListPage.open();
   await customersListPage.fillSearchField(lastName);
-  await customersListPage.assertRowWithTextIsVisible(`${firstName} ${lastName}`);
+  await customersListPage.assertRowWithTextIsVisible(
+    `${firstName} ${lastName}`,
+  );
   await customersListPage.assertRowsCountIs(1);
 });

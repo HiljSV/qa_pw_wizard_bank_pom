@@ -38,6 +38,8 @@ test('Assert manager can search customer by Postal Code', async ({ page }) => {
 
   await customersListPage.open();
   await customersListPage.fillSearchField(postalCode);
-  await customersListPage.assertRowWithTextIsVisible(`${firstName} ${lastName}`);
+  await customersListPage.assertRowWithTextIsVisible(
+    `${firstName} ${lastName}`,
+  );
   await customersListPage.assertRowsCountIs(1);
 });

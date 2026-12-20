@@ -21,5 +21,7 @@ test('Assert manager sees the success alert with customer id', async ({
     faker.location.zipCode(),
   );
 
-  expect(alertText).toMatch(/^Customer added successfully with customer id :\d+$/);
+  expect(alertText).toMatch(
+    /^Customer added successfully with customer id :\d+$/,
+  );
 });

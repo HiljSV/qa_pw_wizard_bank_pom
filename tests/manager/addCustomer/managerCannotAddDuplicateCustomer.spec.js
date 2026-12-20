@@ -21,7 +21,11 @@ test('Assert manager cannot add the same customer twice', async ({ page }) => {
   const postCode = faker.location.zipCode();
 
   await addCustomerPage.open();
-  await addCustomerPage.addCustomerAndGetAlertText(firstName, lastName, postCode);
+  await addCustomerPage.addCustomerAndGetAlertText(
+    firstName,
+    lastName,
+    postCode,
+  );
   const alertText = await addCustomerPage.addCustomerAndGetAlertText(
     firstName,
     lastName,
