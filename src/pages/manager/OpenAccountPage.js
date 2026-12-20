@@ -51,8 +51,10 @@ export class OpenAccountPage {
   }
 
   async assertCustomerDropDownContainsOption(customerName) {
-    await expect(this.customerDropDown.locator('option')).toContainText([
-      customerName,
-    ]);
+    const customerOption = this.customerDropDown.getByRole('option', {
+      name: customerName,
+      exact: true,
+    });
+    await expect(customerOption).toHaveCount(1);
   }
 }
