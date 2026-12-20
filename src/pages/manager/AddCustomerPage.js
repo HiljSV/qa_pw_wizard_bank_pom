@@ -68,9 +68,9 @@ export class AddCustomerPage {
   }
 
   async assertFirstNameFieldIsInvalid() {
-    await expect(this.firstNameField).toHaveJSProperty(
-      'validity.valueMissing',
-      true,
+    const isValueMissing = await this.firstNameField.evaluate(
+      (input) => input.validity.valueMissing,
     );
+    expect(isValueMissing).toBe(true);
   }
 }

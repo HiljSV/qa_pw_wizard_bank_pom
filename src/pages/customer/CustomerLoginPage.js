@@ -23,7 +23,7 @@ export class CustomerLoginPage {
     await expect(
       this.customerDropDown.getByRole('option', { name: customerName }),
     ).toBeAttached();
-    await this.customerDropDown.selectOption(customerName);
+    await this.customerDropDown.selectOption({ label: customerName });
     await expect(this.loginButton).toBeVisible();
   }
 
